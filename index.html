@@ -1,0 +1,1026 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tech Titans | Road Safety Management</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #08090b;
+  --surface: #111318;
+  --surface2: #191c22;
+  --white: #f7f8fa;
+  --silver: #c4c9d1;
+  --silver2: #858c98;
+  --border: #30343d;
+  --muted: #9ba1ac;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: Inter, sans-serif;
+  line-height: 1.6;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+button { cursor: pointer; }
+
+.container {
+  width: min(1180px, 92%);
+  margin: auto;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(8,9,11,.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav {
+  min-height: 75px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.logo {
+  font-size: 21px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.logo span { color: var(--silver); }
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  transition: .2s;
+}
+
+nav a:hover { color: white; }
+
+.menu-btn {
+  display: none;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: white;
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+
+.hero {
+  min-height: 590px;
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  align-items: center;
+  gap: 35px;
+  padding: 65px 0;
+}
+
+.eyebrow {
+  color: var(--silver);
+  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  margin-bottom: 18px;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 6vw, 76px);
+  line-height: 1.04;
+  letter-spacing: -3px;
+  margin-bottom: 22px;
+}
+
+.hero h1 span {
+  color: var(--silver);
+}
+
+.hero p {
+  color: var(--muted);
+  max-width: 570px;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 13px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 13px 21px;
+  border-radius: 9px;
+  border: 1px solid var(--silver);
+  background: var(--silver);
+  color: #090a0c;
+  font-weight: 800;
+  font-size: 13px;
+  text-decoration: none;
+  transition: .2s;
+}
+
+.btn:hover {
+  background: white;
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: white;
+  border-color: var(--border);
+}
+
+.btn-outline:hover {
+  background: var(--surface2);
+}
+
+.hero-art {
+  height: 440px;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: radial-gradient(circle at 50% 40%, #343a45, #14171d 55%, #090a0c);
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  box-shadow: 0 20px 80px rgba(0,0,0,.5);
+}
+
+.hero-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.image-caption {
+  position: absolute;
+  bottom: 15px;
+  left: 15px;
+  right: 15px;
+  padding: 12px 16px;
+  background: rgba(8,9,11,.8);
+  border: 1px solid #525965;
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+}
+
+.image-caption strong {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.image-caption small {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.section {
+  padding: 85px 0;
+  border-top: 1px solid #20232a;
+}
+
+.section-heading {
+  margin-bottom: 38px;
+}
+
+.section-heading h2 {
+  font-size: clamp(29px, 4vw, 43px);
+  letter-spacing: -1.5px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  margin-top: 9px;
+  font-size: 14px;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+
+.member {
+  background: linear-gradient(145deg, #1a1d23, #0e1014);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 22px 12px;
+  text-align: center;
+  transition: .25s;
+}
+
+.member:hover {
+  transform: translateY(-5px);
+  border-color: var(--silver2);
+}
+
+.avatar {
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #f4f5f6, #747d8a);
+  color: #111318;
+  font-size: 20px;
+  font-weight: 900;
+  border: 3px solid #515762;
+}
+
+.member h3 { font-size: 14px; }
+
+.member p {
+  font-size: 11px;
+  color: var(--silver2);
+  margin-top: 5px;
+}
+
+.captain {
+  border-color: #aeb5c0;
+  box-shadow: 0 0 25px rgba(192,199,210,.08);
+}
+
+.project-main {
+  background: linear-gradient(135deg, #1b1e25, #0d0f13);
+  border: 1px solid #555c68;
+  border-radius: 20px;
+  padding: 30px;
+  margin-bottom: 20px;
+}
+
+.project-main h3 {
+  font-size: 25px;
+  margin-bottom: 10px;
+}
+
+.project-main p {
+  color: var(--muted);
+  font-size: 14px;
+  max-width: 800px;
+}
+
+.module-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.module {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 25px;
+  transition: .25s;
+}
+
+.module:hover {
+  border-color: var(--silver2);
+  transform: translateY(-4px);
+}
+
+.module-icon {
+  width: 47px;
+  height: 47px;
+  display: grid;
+  place-items: center;
+  background: #252a33;
+  color: var(--silver);
+  border-radius: 12px;
+  font-size: 23px;
+  margin-bottom: 20px;
+}
+
+.module h3 {
+  font-size: 17px;
+  margin-bottom: 10px;
+}
+
+.module p {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.tag {
+  display: inline-block;
+  color: var(--silver);
+  border: 1px solid #4c535f;
+  border-radius: 30px;
+  padding: 5px 10px;
+  font-size: 10px;
+  margin-top: 18px;
+}
+
+.rating-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  padding: 26px;
+}
+
+.panel h3 {
+  font-size: 19px;
+  margin-bottom: 20px;
+}
+
+.field { margin-bottom: 16px; }
+
+.field label {
+  display: block;
+  color: var(--silver);
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 7px;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  background: #090b0e;
+  color: white;
+  border: 1px solid #343943;
+  padding: 12px;
+  border-radius: 9px;
+  outline: none;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--silver);
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+.stars {
+  display: flex;
+  gap: 8px;
+}
+
+.star {
+  border: none;
+  background: transparent;
+  color: #515762;
+  font-size: 31px;
+  padding: 0;
+}
+
+.star.active { color: #e0e4eb; }
+
+.submit-btn {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  background: linear-gradient(110deg, #e4e7ec, #9da5b1);
+  color: #090a0c;
+  font-weight: 900;
+  border-radius: 9px;
+}
+
+.submit-btn:hover { filter: brightness(1.12); }
+
+.success {
+  color: #e1e5ec;
+  font-size: 12px;
+  margin-top: 12px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.stat {
+  background: #191c22;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 17px;
+}
+
+.stat strong {
+  font-size: 25px;
+  display: block;
+}
+
+.stat small {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.toolbar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.toolbar input,
+.toolbar select {
+  flex: 1;
+  min-width: 120px;
+  padding: 10px;
+  background: #090b0e;
+  color: white;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.rating-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 450px;
+  overflow-y: auto;
+}
+
+.rating-item {
+  padding: 15px;
+  background: #191c22;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+}
+
+.rating-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.rating-item strong { font-size: 13px; }
+
+.rating-item p {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 5px;
+  overflow-wrap: anywhere;
+}
+
+.rating-item .rating-stars {
+  color: #e0e4eb;
+  font-size: 13px;
+}
+
+.empty {
+  text-align: center;
+  padding: 30px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.admin-note {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+  margin-top: 13px;
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 35px 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+footer strong { color: var(--silver); }
+
+@media(max-width: 800px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-art { max-width: 500px; width: 100%; margin: auto; }
+  .team-grid { grid-template-columns: repeat(2, 1fr); }
+  .module-grid { grid-template-columns: 1fr; }
+  .rating-layout { grid-template-columns: 1fr; }
+}
+
+@media(max-width: 600px) {
+  .nav { min-height: 65px; }
+  .menu-btn { display: block; }
+  nav {
+    display: none;
+    position: absolute;
+    top: 65px;
+    left: 0;
+    right: 0;
+    background: #101216;
+    padding: 20px;
+    flex-direction: column;
+    align-items: flex-start;
+    border-bottom: 1px solid var(--border);
+  }
+  nav.open { display: flex; }
+  .hero { padding: 48px 0; }
+  .hero-art { height: 350px; }
+  .section { padding: 60px 0; }
+  .stats { grid-template-columns: 1fr 1fr; }
+  .project-main { padding: 22px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="logo">TECH <span>TITANS.</span></div>
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+    <nav id="nav">
+      <a href="#home" onclick="closeMenu()">Home</a>
+      <a href="#team" onclick="closeMenu()">Our Team</a>
+      <a href="#project" onclick="closeMenu()">Project</a>
+      <a href="#rating" onclick="closeMenu()">Ratings</a>
+      <a href="#dashboard" onclick="closeMenu()">Dashboard</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="container hero" id="home">
+  <div>
+    <div class="eyebrow">TECH TITANS PRESENTS</div>
+    <h1>ROAD SAFETY <span>MANAGEMENT.</span></h1>
+    <p>
+      A unified smart road safety project designed to reduce accidents
+      through intelligent technology, automated detection and preventive
+      safety systems. Three connected modules. One mission: safer roads.
+    </p>
+    <div class="hero-actions">
+      <a href="#project" class="btn">Explore Project ↗</a>
+      <a href="#rating" class="btn btn-outline">Rate Our Project</a>
+    </div>
+  </div>
+
+  <div class="hero-art">
+    <img src="itachi.webp" alt="Itachi Uchiha"
+      onerror="this.style.display='none';document.getElementById('imageError').style.display='block';">
+    <div id="imageError" style="display:none;color:#c4c9d1;text-align:center;padding:30px;">
+      Image not found.<br>Check that itachi.webp is in the same folder.
+    </div>
+    <div class="image-caption">
+      <strong>TECH TITANS</strong>
+      <small>INNOVATION • TECHNOLOGY • SAFETY</small>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="team">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">THE PEOPLE BEHIND THE PROJECT</div>
+      <h2>Meet Our Team.</h2>
+      <p>One team. One vision. One combined project.</p>
+    </div>
+
+    <div class="team-grid">
+      <div class="member captain">
+        <div class="avatar">AH</div>
+        <h3>Ariz Hussain</h3>
+        <p>TEAM CAPTAIN</p>
+      </div>
+      <div class="member">
+        <div class="avatar">MA</div>
+        <h3>Moazzam Alam</h3>
+        <p>TEAM MEMBER</p>
+      </div>
+      <div class="member">
+        <div class="avatar">YN</div>
+        <h3>Yasin Nehal</h3>
+        <p>TEAM MEMBER</p>
+      </div>
+      <div class="member">
+        <div class="avatar">AB</div>
+        <h3>Abid Hussain</h3>
+        <p>TEAM MEMBER</p>
+      </div>
+      <div class="member">
+        <div class="avatar">SA</div>
+        <h3>Salman Ansari</h3>
+        <p>TEAM MEMBER</p>
+      </div>
+      <div class="member">
+        <div class="avatar">AS</div>
+        <h3>Arham Shamsad</h3>
+        <p>TEAM MEMBER</p>
+      </div>
+      <div class="member">
+        <div class="avatar">SR</div>
+        <h3>Shaanur Rahman</h3>
+        <p>TEAM MEMBER</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="project">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">OUR INNOVATION</div>
+      <h2>One Project. Three Modules.</h2>
+      <p>All three systems work under the same Road Safety Management project.</p>
+    </div>
+
+    <div class="project-main">
+      <div class="eyebrow">MAIN PROJECT</div>
+      <h3>Road Safety Management System</h3>
+      <p>
+        Our project combines three different safety concepts into one
+        integrated road safety initiative. Each module addresses a
+        different road accident risk, contributing to the same goal:
+        preventing accidents and improving public safety.
+      </p>
+      <span class="tag">ONE COMBINED PROJECT</span>
+    </div>
+
+    <div class="module-grid">
+      <article class="module">
+        <div class="module-icon">🚆</div>
+        <h3>Automatic Train Stopping</h3>
+        <p>
+          A sensor-based railway safety module designed to detect an
+          obstacle near the track and activate an automatic stopping
+          response to help prevent collisions.
+        </p>
+        <span class="tag">MODULE 01</span>
+      </article>
+
+      <article class="module">
+        <div class="module-icon">↪</div>
+        <h3>Smart U-Turn Prevention</h3>
+        <p>
+          A smart detection module designed to identify potential
+          collision risks around U-turn areas and alert road users
+          to improve traffic safety.
+        </p>
+        <span class="tag">MODULE 02</span>
+      </article>
+
+      <article class="module">
+        <div class="module-icon">⛑</div>
+        <h3>Smart Helmet Detection</h3>
+        <p>
+          A helmet safety module designed to detect whether a rider
+          is wearing a helmet and allow the bike's starting system
+          only when the helmet requirement is met.
+        </p>
+        <span class="tag">MODULE 03</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="rating">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">YOUR FEEDBACK MATTERS</div>
+      <h2>Rate Our Project.</h2>
+      <p>Submit your feedback for the complete Road Safety Management project.</p>
+    </div>
+
+    <div class="rating-layout">
+      <div class="panel">
+        <h3>Submit Your Rating</h3>
+
+        <form id="ratingForm">
+          <div class="field">
+            <label for="raterName">Your Full Name</label>
+            <input id="raterName" type="text" maxlength="60"
+              placeholder="Enter your name" required>
+          </div>
+
+          <div class="field">
+            <label for="raterType">You are a</label>
+            <select id="raterType" required>
+              <option value="">Select category</option>
+              <option>Teacher</option>
+              <option>Judge</option>
+              <option>Student</option>
+              <option>Parent</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Your Rating</label>
+            <div class="stars" id="starPicker">
+              <button type="button" class="star" data-star="1">★</button>
+              <button type="button" class="star" data-star="2">★</button>
+              <button type="button" class="star" data-star="3">★</button>
+              <button type="button" class="star" data-star="4">★</button>
+              <button type="button" class="star" data-star="5">★</button>
+            </div>
+            <small id="starText" style="color:#9ba1ac;">Select 1 to 5 stars</small>
+          </div>
+
+          <div class="field">
+            <label for="feedback">Your Feedback</label>
+            <textarea id="feedback" maxlength="500"
+              placeholder="Write your feedback about our combined project..."></textarea>
+          </div>
+
+          <button type="submit" class="submit-btn">SUBMIT RATING ↗</button>
+          <div id="successMessage" class="success"></div>
+        </form>
+      </div>
+
+      <div class="panel" id="dashboard">
+        <h3>Project Rating Dashboard</h3>
+
+        <div class="stats">
+          <div class="stat">
+            <strong id="totalRatings">0</strong>
+            <small>TOTAL RATINGS</small>
+          </div>
+          <div class="stat">
+            <strong id="averageRating">0.0</strong>
+            <small>AVERAGE STARS</small>
+          </div>
+          <div class="stat">
+            <strong id="totalCategories">0</strong>
+            <small>CATEGORIES</small>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <input type="search" id="searchRatings" placeholder="Search name...">
+          <select id="filterCategory">
+            <option value="All">All categories</option>
+            <option>Teacher</option>
+            <option>Judge</option>
+            <option>Student</option>
+            <option>Parent</option>
+          </select>
+        </div>
+
+        <div class="rating-list" id="ratingList">
+          <div class="empty">No ratings submitted yet.</div>
+        </div>
+
+        <div class="toolbar" style="margin-top:15px;">
+          <button class="btn" type="button" onclick="exportCSV()">Export CSV ↓</button>
+          <button class="btn btn-outline" type="button" onclick="clearRatings()">Clear Ratings</button>
+        </div>
+
+        <p class="admin-note">
+          Demo storage: ratings are saved in this browser on this device.
+          They are not automatically shared with other computers.
+          Clearing browser storage may remove them. This demo does not
+          have an administrator login or verified identities.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">
+    <strong>TECH TITANS</strong><br>
+    Road Safety Management Project<br>
+    <span>Innovation for a safer tomorrow.</span>
+  </div>
+</footer>
+
+<script>
+let selectedRating = 0;
+
+const STORAGE_KEY = "techTitansRoadSafetyRatings";
+const stars = document.querySelectorAll(".star");
+
+function getRatings() {
+  try {
+    const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    return Array.isArray(data) ? data : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveRatings(data) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+
+function toggleMenu() {
+  document.getElementById("nav").classList.toggle("open");
+}
+
+function closeMenu() {
+  document.getElementById("nav").classList.remove("open");
+}
+
+stars.forEach(button => {
+  button.addEventListener("click", () => {
+    selectedRating = Number(button.dataset.star);
+    updateStars();
+  });
+});
+
+function updateStars() {
+  stars.forEach(button => {
+    const value = Number(button.dataset.star);
+    button.classList.toggle("active", value <= selectedRating);
+  });
+
+  document.getElementById("starText").textContent =
+    selectedRating ? selectedRating + " out of 5 stars" : "Select 1 to 5 stars";
+}
+
+document.getElementById("ratingForm").addEventListener("submit", event => {
+  event.preventDefault();
+
+  const name = document.getElementById("raterName").value.trim();
+  const category = document.getElementById("raterType").value;
+  const feedback = document.getElementById("feedback").value.trim();
+
+  if (!name || !category || selectedRating < 1) {
+    document.getElementById("successMessage").textContent =
+      "Please enter your name, category and star rating.";
+    return;
+  }
+
+  const ratings = getRatings();
+
+  ratings.push({
+    id: Date.now() + "-" + Math.random().toString(36).slice(2),
+    name,
+    category,
+    rating: selectedRating,
+    feedback,
+    date: new Date().toISOString()
+  });
+
+  saveRatings(ratings);
+
+  document.getElementById("ratingForm").reset();
+  selectedRating = 0;
+  updateStars();
+
+  document.getElementById("successMessage").textContent =
+    "Your rating has been saved successfully!";
+
+  renderDashboard();
+});
+
+function renderDashboard() {
+  const ratings = getRatings();
+
+  const average = ratings.length
+    ? ratings.reduce((sum, item) => sum + Number(item.rating), 0) / ratings.length
+    : 0;
+
+  const categories = new Set(ratings.map(item => item.category));
+
+  document.getElementById("totalRatings").textContent = ratings.length;
+  document.getElementById("averageRating").textContent = average.toFixed(1);
+  document.getElementById("totalCategories").textContent = categories.size;
+
+  const search = document.getElementById("searchRatings").value
+    .trim().toLowerCase();
+
+  const category = document.getElementById("filterCategory").value;
+
+  const filtered = ratings.filter(item => {
+    const matchesName = item.name.toLowerCase().includes(search);
+    const matchesCategory = category === "All" || item.category === category;
+    return matchesName && matchesCategory;
+  });
+
+  const list = document.getElementById("ratingList");
+  list.innerHTML = "";
+
+  if (!filtered.length) {
+    list.innerHTML = '<div class="empty">No matching ratings found.</div>';
+    return;
+  }
+
+  filtered.slice().reverse().forEach(item => {
+    const card = document.createElement("div");
+    card.className = "rating-item";
+
+    const top = document.createElement("div");
+    top.className = "rating-top";
+
+    const identity = document.createElement("strong");
+    identity.textContent = item.name;
+
+    const score = document.createElement("span");
+    score.className = "rating-stars";
+    score.textContent = "★".repeat(item.rating) + "☆".repeat(5 - item.rating);
+
+    top.append(identity, score);
+
+    const details = document.createElement("p");
+    details.textContent = item.category + " • " +
+      new Date(item.date).toLocaleString();
+
+    const feedback = document.createElement("p");
+    feedback.textContent = item.feedback || "No written feedback.";
+
+    card.append(top, details, feedback);
+    list.appendChild(card);
+  });
+}
+
+document.getElementById("searchRatings")
+  .addEventListener("input", renderDashboard);
+
+document.getElementById("filterCategory")
+  .addEventListener("change", renderDashboard);
+
+function exportCSV() {
+  const ratings = getRatings();
+
+  if (!ratings.length) {
+    alert("There are no ratings to export.");
+    return;
+  }
+
+  const escapeCSV = value =>
+    '"' + String(value ?? "").replace(/"/g, '""') + '"';
+
+  const rows = [
+    ["Name", "Category", "Rating", "Feedback", "Date"],
+    ...ratings.map(item => [
+      item.name,
+      item.category,
+      item.rating,
+      item.feedback,
+      item.date
+    ])
+  ];
+
+  const csv = rows.map(row => row.map(escapeCSV).join(",")).join("\r\n");
+  const blob = new Blob(["\uFEFF" + csv], {type: "text/csv;charset=utf-8;"});
+  const url = URL.createObjectURL(blob);
+
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "tech-titans-road-safety-ratings.csv";
+  link.click();
+
+  URL.revokeObjectURL(url);
+}
+
+function clearRatings() {
+  const answer = prompt(
+    "Enter CLEAR to permanently delete all ratings stored in this browser."
+  );
+
+  if (answer !== "CLEAR") return;
+
+  localStorage.removeItem(STORAGE_KEY);
+  renderDashboard();
+}
+
+renderDashboard();
+</script>
+
+</body>
+</html>
